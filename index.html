@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MCQ Question Paper – Health & Wellness</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&display=swap');
+
+  :root {
+    --ink: #1a1a2e; --deep: #0f3460; --accent: #e94560;
+    --gold: #f5a623; --cream: #fdf8f0; --rule: #c8b89a;
+    --light-bg: #f0ebe0; --correct: #2d6a4f; --option-hover: #e8f4f8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Source Serif 4', Georgia, serif; background: var(--cream); color: var(--ink); min-height: 100vh; }
+  .paper { max-width: 860px; margin: 0 auto; background: #fff; box-shadow: 0 4px 40px rgba(0,0,0,0.12); min-height: 100vh; }
+
+  /* HEADER */
+  .header { background: var(--deep); color: white; padding: 36px 48px 28px; position: relative; overflow: hidden; }
+  .header::after { content:''; position:absolute; bottom:0; left:0; right:0; height:4px; background:linear-gradient(90deg,var(--accent),var(--gold),var(--accent)); }
+  .header-top { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:18px; }
+  .institute { font-size:11px; letter-spacing:2.5px; text-transform:uppercase; color:rgba(255,255,255,0.65); margin-bottom:6px; }
+  .exam-title { font-family:'Playfair Display',serif; font-size:26px; font-weight:900; line-height:1.2; color:#fff; }
+  .exam-sub { font-size:13px; color:rgba(255,255,255,0.7); margin-top:6px; font-style:italic; }
+  .badge-marks { background:var(--accent); border-radius:8px; padding:10px 20px; text-align:center; flex-shrink:0; }
+  .badge-marks .num { font-family:'Playfair Display',serif; font-size:28px; font-weight:900; display:block; }
+  .badge-marks .lbl { font-size:9px; letter-spacing:1.5px; text-transform:uppercase; opacity:.85; }
+  .meta-row { display:flex; gap:28px; flex-wrap:wrap; }
+  .meta-item { font-size:12px; color:rgba(255,255,255,0.7); display:flex; align-items:center; gap:6px; }
+  .meta-item span { color:var(--gold); font-weight:600; font-size:13px; }
+
+  /* MODULES BAR */
+  .modules-bar { background:var(--light-bg); border-bottom:2px solid var(--rule); padding:14px 48px; display:flex; gap:10px; flex-wrap:wrap; }
+  .mod-tag { font-size:10.5px; letter-spacing:.8px; background:var(--deep); color:#fff; padding:4px 12px; border-radius:20px; }
+
+  /* TRAINEE FORM */
+  .trainee-form-wrap { padding:22px 48px 24px; background:linear-gradient(135deg,#f8f4ff 0%,#fff9f0 100%); border-bottom:2px solid var(--rule); }
+  .trainee-form-wrap h3 { font-family:'Playfair Display',serif; font-size:15px; color:var(--deep); margin-bottom:14px; display:flex; align-items:center; gap:8px; }
+  .trainee-form-wrap h3::before { content:'🎓'; font-size:16px; }
+  .trainee-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px 20px; }
+  .tf-group { display:flex; flex-direction:column; gap:5px; }
+  .tf-group.full { grid-column:1/-1; }
+  .tf-group label { font-size:11px; letter-spacing:1px; text-transform:uppercase; color:var(--deep); font-weight:700; }
+  .tf-group input, .tf-group select { font-family:'Source Serif 4',Georgia,serif; font-size:13.5px; padding:9px 13px; border:1.5px solid #d4c9b8; border-radius:6px; background:#fff; color:var(--ink); outline:none; transition:border-color .2s,box-shadow .2s; }
+  .tf-group input:focus, .tf-group select:focus { border-color:var(--deep); box-shadow:0 0 0 3px rgba(15,52,96,.08); }
+  .tf-group input.error, .tf-group select.error { border-color:var(--accent); background:#fff8f8; }
+  .tf-note { font-size:11.5px; color:#888; margin-top:8px; font-style:italic; }
+
+  /* INSTRUCTIONS */
+  .instructions { padding:20px 48px; border-bottom:1px solid var(--rule); background:#fffdf7; }
+  .instructions h3 { font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--accent); margin-bottom:8px; }
+  .instructions ul { list-style:none; display:flex; flex-wrap:wrap; gap:6px 24px; }
+  .instructions ul li { font-size:12.5px; color:#555; display:flex; align-items:center; gap:5px; }
+  .instructions ul li::before { content:'▸'; color:var(--gold); }
+
+  /* SECTION HEADER */
+  .section-header { padding:18px 48px 10px; display:flex; align-items:center; gap:14px; }
+  .section-num { background:var(--accent); color:#fff; font-family:'Playfair Display',serif; font-size:13px; font-weight:700; width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .section-title { font-family:'Playfair Display',serif; font-size:15px; font-weight:700; color:var(--deep); }
+  .section-bar { flex:1; height:1px; background:linear-gradient(90deg,var(--rule),transparent); }
+
+  /* QUESTIONS */
+  .questions { padding:0 48px 40px; }
+  .question-block { margin-bottom:26px; border-left:3px solid transparent; padding-left:16px; transition:border-color .2s; }
+  .question-block:hover { border-left-color:var(--gold); }
+  .q-row { display:flex; gap:10px; margin-bottom:10px; }
+  .q-num { font-family:'Playfair Display',serif; font-size:14px; font-weight:700; color:var(--accent); min-width:28px; padding-top:1px; }
+  .q-text { font-size:14.5px; line-height:1.65; color:var(--ink); }
+  .options { display:grid; grid-template-columns:1fr 1fr; gap:6px 14px; margin-left:38px; }
+  .option { display:flex; align-items:flex-start; gap:8px; font-size:13.5px; line-height:1.5; padding:7px 11px; border-radius:5px; border:1px solid #e8e0d4; cursor:pointer; transition:background .15s,border-color .15s; background:#fdfaf5; color:#333; user-select:none; }
+  .option:hover { background:var(--option-hover); border-color:var(--deep); }
+  .option.selected { background:#eaf4fb; border-color:var(--deep); }
+  .option.correct { background:#d4edda; border-color:var(--correct); color:var(--correct); font-weight:600; }
+  .option.wrong { background:#fde8e8; border-color:var(--accent); color:var(--accent); }
+  .opt-label { font-family:'Playfair Display',serif; font-weight:700; font-size:13px; color:var(--deep); min-width:16px; flex-shrink:0; margin-top:1px; }
+  .option.correct .opt-label { color:var(--correct); }
+  .option.wrong .opt-label { color:var(--accent); }
+  .q-mark { font-size:11px; color:#999; margin-left:38px; margin-top:4px; font-style:italic; }
+  .q-divider { border:none; border-top:1px dashed #ddd; margin:4px 0 20px 38px; }
+
+  /* BUTTONS */
+  .btn-row { padding:0 48px 24px; display:flex; gap:12px; flex-wrap:wrap; }
+  .btn { font-family:'Source Serif 4',serif; font-size:13px; padding:11px 24px; border:none; border-radius:6px; cursor:pointer; font-weight:600; transition:opacity .15s,transform .1s; }
+  .btn:hover { opacity:.9; transform:translateY(-1px); }
+  .btn:active { transform:translateY(0); }
+  .btn-primary { background:var(--accent); color:#fff; }
+  .btn-secondary { background:var(--deep); color:#fff; }
+  .btn-outline { background:transparent; color:var(--deep); border:2px solid var(--deep); }
+
+  /* SYNC STATUS */
+  .sync-status { display:none; margin:0 48px 20px; padding:12px 18px; border-radius:8px; font-size:13px; align-items:center; gap:10px; }
+  .sync-status.visible { display:flex; }
+  .sync-status.syncing { background:#e8f4fb; color:#1a6a9a; border:1px solid #b3d9ef; }
+  .sync-status.success { background:#f0faf4; color:var(--correct); border:1px solid #a7e3c0; }
+  .sync-status.fail    { background:#fff4f4; color:var(--accent); border:1px solid #f5c0c0; }
+  .sync-status.guide   { background:#f8f4ff; color:#5a3d8a; border:1px solid #c9b8ef; flex-direction:column; align-items:flex-start; gap:10px; }
+  .sync-spinner { width:16px; height:16px; border:2px solid currentColor; border-top-color:transparent; border-radius:50%; animation:spin .7s linear infinite; flex-shrink:0; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+
+  /* FEEDBACK PANEL */
+  .feedback-panel { display:none; animation:fadeIn .5s ease; }
+  .feedback-panel.visible { display:block; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+
+  .fb-hero { background:linear-gradient(135deg,#0f3460 0%,#1a2f5e 100%); padding:36px 48px 28px; color:#fff; position:relative; overflow:hidden; }
+  .fb-hero::before { content:''; position:absolute; top:-40px; right:-40px; width:180px; height:180px; border-radius:50%; background:rgba(245,166,35,.1); }
+  .fb-hero-top { display:flex; align-items:flex-start; gap:28px; flex-wrap:wrap; margin-bottom:22px; }
+
+  .fb-score-ring { width:110px; height:110px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; position:relative; }
+  .fb-score-ring svg { position:absolute; top:0; left:0; transform:rotate(-90deg); }
+  .fb-score-inner { position:relative; z-index:1; text-align:center; }
+  .fb-score-num { font-family:'Playfair Display',serif; font-size:30px; font-weight:900; color:var(--gold); line-height:1; display:block; }
+  .fb-score-tot { font-size:11px; color:rgba(255,255,255,.6); letter-spacing:.5px; }
+
+  .fb-info { flex:1; min-width:200px; }
+  .fb-grade-badge { display:inline-block; font-size:12px; font-weight:700; padding:4px 14px; border-radius:20px; margin-bottom:10px; }
+  .fb-grade-badge.exc { background:#f5a623; color:#1a1a2e; }
+  .fb-grade-badge.vgd { background:#2d6a4f; color:#fff; }
+  .fb-grade-badge.gd  { background:#2196f3; color:#fff; }
+  .fb-grade-badge.avg { background:#ff9800; color:#fff; }
+  .fb-grade-badge.low { background:var(--accent); color:#fff; }
+  .fb-grade-msg { font-family:'Playfair Display',serif; font-size:22px; font-weight:700; color:#fff; margin-bottom:6px; line-height:1.25; }
+  .fb-trainee-name { font-size:13px; color:rgba(255,255,255,.75); margin-bottom:4px; }
+  .fb-grade-sub { font-size:12.5px; color:rgba(255,255,255,.6); }
+
+  .fb-stats { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:18px; }
+  .fb-stat { background:rgba(255,255,255,.1); border-radius:8px; padding:10px 16px; text-align:center; min-width:80px; }
+  .fb-stat .sv { font-family:'Playfair Display',serif; font-size:22px; font-weight:700; display:block; }
+  .fb-stat .sl { font-size:10px; letter-spacing:1px; text-transform:uppercase; opacity:.65; display:block; margin-top:2px; }
+  .fb-stat.green .sv { color:#6ee7b7; }
+  .fb-stat.red .sv   { color:#fca5a5; }
+  .fb-stat.gold .sv  { color:var(--gold); }
+  .fb-stat.blue .sv  { color:#93c5fd; }
+
+  .fb-bar-wrap { }
+  .fb-bar-label { display:flex; justify-content:space-between; font-size:11px; color:rgba(255,255,255,.5); margin-bottom:6px; }
+  .fb-bar-bg { height:8px; background:rgba(255,255,255,.15); border-radius:4px; overflow:hidden; }
+  .fb-bar-fill { height:100%; border-radius:4px; background:var(--gold); transition:width .8s cubic-bezier(.4,0,.2,1); }
+
+  /* MODULE BREAKDOWN */
+  .fb-breakdown { padding:24px 48px; background:var(--light-bg); border-bottom:1px solid var(--rule); }
+  .fb-breakdown h3 { font-family:'Playfair Display',serif; font-size:15px; color:var(--deep); margin-bottom:14px; display:flex; align-items:center; gap:8px; }
+  .fb-breakdown h3::before { content:'📊'; }
+  .fb-mod-row { display:flex; align-items:center; gap:12px; margin-bottom:10px; font-size:12.5px; }
+  .fb-mod-name { width:230px; color:var(--ink); line-height:1.3; flex-shrink:0; }
+  .fb-mod-track { flex:1; height:10px; background:#ddd; border-radius:5px; overflow:hidden; }
+  .fb-mod-bar { height:100%; border-radius:5px; transition:width .7s ease .2s; }
+  .fb-mod-score { width:50px; text-align:right; font-weight:600; color:var(--deep); flex-shrink:0; }
+
+  /* TRAINEE CARD in feedback */
+  .fb-trainee-card { padding:20px 48px; background:#fff; border-bottom:1px solid var(--rule); }
+  .fb-trainee-card h3 { font-family:'Playfair Display',serif; font-size:15px; color:var(--deep); margin-bottom:12px; display:flex; align-items:center; gap:8px; }
+  .fb-trainee-card h3::before { content:'👤'; }
+  .fb-tc-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px 20px; }
+  .fb-tc-item { }
+  .fb-tc-item .lbl { font-size:10px; letter-spacing:1px; text-transform:uppercase; color:#999; margin-bottom:3px; }
+  .fb-tc-item .val { font-size:13.5px; color:var(--ink); font-weight:600; }
+
+  /* PER QUESTION REVIEW */
+  .fb-review { padding:24px 48px 10px; }
+  .fb-review h3 { font-family:'Playfair Display',serif; font-size:15px; color:var(--deep); margin-bottom:14px; display:flex; align-items:center; gap:8px; }
+  .fb-review h3::before { content:'📋'; }
+  .fb-review-item { display:flex; gap:12px; align-items:flex-start; padding:10px 12px; border-radius:7px; margin-bottom:8px; font-size:13px; line-height:1.5; border:1px solid transparent; }
+  .fb-review-item.fb-correct { background:#f0faf4; border-color:#a7e3c0; }
+  .fb-review-item.fb-wrong   { background:#fff4f4; border-color:#f5c0c0; }
+  .fb-review-item.fb-skip    { background:#fffbf0; border-color:#ffe0a0; }
+  .fb-ri-icon { font-size:16px; flex-shrink:0; margin-top:1px; }
+  .fb-ri-body { flex:1; }
+  .fb-ri-q { font-weight:600; color:var(--ink); margin-bottom:3px; }
+  .fb-ri-detail { font-size:12px; color:#555; }
+  .ans-label { font-weight:700; }
+  .correct-ans { color:var(--correct); }
+  .wrong-ans   { color:var(--accent); }
+  .skip-ans    { color:#c07000; }
+  .fb-ri-num { font-size:11px; color:#aaa; flex-shrink:0; margin-top:2px; }
+
+  /* FOOTER */
+  .footer { padding:16px 48px; border-top:2px solid var(--rule); display:flex; justify-content:space-between; align-items:center; background:var(--light-bg); }
+  .footer-left { font-size:11px; color:#999; font-style:italic; }
+  .footer-right { font-size:11px; color:#999; }
+
+  @media(max-width:600px){
+    .header,.modules-bar,.trainee-form-wrap,.instructions,.questions,.btn-row,.footer,.sync-status{ padding-left:20px; padding-right:20px; }
+    .section-header{ padding-left:20px; }
+    .options,.trainee-grid,.fb-tc-grid{ grid-template-columns:1fr; }
+    .header-top{ flex-direction:column; gap:14px; }
+    .fb-hero{ padding:24px 20px; }
+    .fb-breakdown,.fb-review,.fb-trainee-card{ padding-left:20px; padding-right:20px; }
+    .fb-mod-name{ width:150px; font-size:11px; }
+  }
+</style>
+</head>
+<body>
+<div class="paper">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-top">
+      <div>
+        <div class="institute">School Health &amp; Wellness Programme · NCERT</div>
+        <div class="exam-title">Health &amp; Wellness<br>Question Paper</div>
+        <div class="exam-sub">Trainee Assessment — Multiple Choice Questions</div>
+      </div>
+      <div class="badge-marks">
+        <span class="num">25</span>
+        <span class="lbl">Total Marks</span>
+      </div>
+    </div>
+    <div class="meta-row">
+      <div class="meta-item">Questions: <span>25 MCQs</span></div>
+      <div class="meta-item">Each Question: <span>1 Mark</span></div>
+      <div class="meta-item">Negative Marking: <span>None</span></div>
+    </div>
+  </div>
+
+  <!-- MODULES BAR -->
+  <div class="modules-bar">
+    <span class="mod-tag">Module 1 · Growing Up Healthy</span>
+    <span class="mod-tag">Module 2 · Emotional Well-being &amp; Mental Health</span>
+    <span class="mod-tag">Module 7 · Substance Misuse</span>
+    <span class="mod-tag">Module 10 · Safety &amp; Security</span>
+    <span class="mod-tag">Module 11 · Internet, Gadgets &amp; Media</span>
+  </div>
+
+  <!-- TRAINEE INFO FORM -->
+  <div class="trainee-form-wrap" id="traineeFormWrap">
+    <h3>Trainee Information — Please fill before starting</h3>
+    <div class="trainee-grid">
+      <div class="tf-group">
+        <label>Full Name *</label>
+        <input type="text" id="tf_name" placeholder="e.g. Rahul Kumar" />
+      </div>
+      <div class="tf-group">
+        <label>Employee / Trainee ID</label>
+        <input type="text" id="tf_id" placeholder="e.g. HWA-2024-001" />
+      </div>
+      <div class="tf-group">
+        <label>School / Institution *</label>
+        <input type="text" id="tf_school" placeholder="e.g. Govt. High School, Malda" />
+      </div>
+      <div class="tf-group">
+        <label>District</label>
+        <input type="text" id="tf_district" placeholder="e.g. Malda" />
+      </div>
+      <div class="tf-group">
+        <label>Role / Designation *</label>
+        <select id="tf_role">
+          <option value="">— Select —</option>
+          <option>Master Trainer</option>
+          <option>Health &amp; Wellness Ambassador</option>
+          <option>Nodal Trainer</option>
+          <option>Teacher</option>
+          <option>Health Worker</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="tf-group">
+        <label>Date</label>
+        <input type="date" id="tf_date" />
+      </div>
+    </div>
+    <div class="tf-note">★ Required fields (Name, School, Role). Your result will be recorded in the training register on submission.</div>
+  </div>
+
+  <!-- INSTRUCTIONS -->
+  <div class="instructions">
+    <h3>Instructions</h3>
+    <ul>
+      <li>All questions are compulsory</li>
+      <li>Each correct answer carries 1 mark</li>
+      <li>No negative marking</li>
+      <li>Choose the most appropriate option</li>
+      <li>Click "Submit Paper" to view your detailed result</li>
+    </ul>
+  </div>
+
+  <!-- QUESTIONS -->
+  <div class="questions" id="questionsContainer">
+
+    <!-- MODULE 1 -->
+    <div class="section-header">
+      <div class="section-num">1</div>
+      <div class="section-title">Module 1 — Growing Up Healthy</div>
+      <div class="section-bar"></div>
+    </div>
+
+    <div class="question-block" data-answer="b">
+      <div class="q-row"><span class="q-num">1.</span><span class="q-text">Adolescence refers to the period of transition between:</span></div>
+      <div class="options">
+        <div class="option" data-opt="a"><span class="opt-label">A.</span> Infancy and childhood</div>
+        <div class="option" data-opt="b"><span class="opt-label">B.</span> Childhood and adulthood</div>
+        <div class="option" data-opt="c"><span class="opt-label">C.</span> Adulthood and old age</div>
+        <div class="option" data-opt="d"><span class="opt-label">D.</span> Early childhood and middle childhood</div>
+      </div><div class="q-mark">[1 mark]</div>
+    </div><hr class="q-divider">
+
+    <div class="question-block" data-answer="c">
+      <div class="q-row"><span class="q-num">2.</span><span class="q-text">Which of the following is NOT listed as a common change during adolescence?</span></div>
+      <div class="options">
+        <div class="option" data-opt="a"><span class="opt-label">A.</span> Mood swings and emotional instability</div>
+        <div class="option" data-opt="b"><span class="opt-label">B.</span> Increased attention towards own appearance</div>
+        <div class="option" data-opt="c"><span class="opt-label">C.</span> Loss of interest in making new friends</div>
+        <div class="option" data-opt="d"><span class="opt-label">D.</span> Development of aspirations for future</div>
+      </div><div class="q-mark">[1 mark]</div>
+    </div><hr class="q-divider">
+
+    <div class="question-block" data-answer="a">
+      <div class="q-row"><span class="q-num">3.</span><span class="q-text">The age group marked by rapid physical, cognitive, and socio-emotional changes as per the material is:</span></div>
+      <div class="options">
+        <div class="option" data-opt="a"><span class="opt-label">A.</span> 10–19 years</div>
+        <div class="option" data-opt="b"><span class="opt-label">B.</span> 5–10 years</div>
+        <div class="option" data-opt="c"><span class="opt-label">C.</span> 20–25 years</div>
+        <div class="option" data-opt="d"><span class="opt-label">D.</span> 15–25 years</div>
+      </div><div class="q-mark">[1 mark]</div>
+    </div><hr class="q-divider">
+
+    <div class="question-block" data-answer="d">
+      <div class="q-row"><span class="q-num">4.</span><span class="q-text">Which helpline number is designated as the Child Helpline in India?</span></div>
+      <div class="options">
+        <div class="option" data-opt="a"><span class="opt-label">A.</span> 100</div>
+        <div class="option" data-opt="b"><span class="opt-label">B.</span> 104</div>
+        <div class="option" data-opt="c"><span class="opt-label">C.</span> 108</div>
+        <div class="option" data-opt="d"><span class="opt-label">D.</span> 1098</div>
+      </div><div class="q-mark">[1 mark]</div>
+    </div><hr class="q-divider">
+
+    <div class="question-block" data-answer="b">
+      <div class="q-row"><span class="q-num">5.</span><span class="q-text">Which commodity is NOT mentioned as being available at Adolescent Friendly Health Clinics (AFHCs)?</span></div>
+      <div class="options">
+        <div class="option" data-opt="a"><span class="opt-label">A.</span> Weekly Iron and Folic Acid supplementation</div>
+        <div class="option" data-opt="b"><span class="opt-label">B.</span> Dental care equipment</div>
+        <div class="option" data-opt="c"><span class="opt-label">C.</span> Sanitary napkins</div>
+        <div class="option" data-opt="d"><span class="opt-label">D.</span> Albendazole tablets</div>
+      </div><div class="q-mark">[1 mark]</div>
+    </div><hr class="q-divider">
+
+    <!-- MODULE 2 -->
+    <div class="section-header">
+      <div class="section-num">2</div>
+      <div class="section-title">Module 2 — Emotional Well-being &amp; Mental Health</div>
+      <div class="section-bar"></div>
+    </div>
+
+    <div class="question-block" data-answer="a">
+      <div class="q-row"><span class="q-num">6.</span><span class="q-text">What physical sensation is typically associated with feeling excited?</span></div>
+      <div class="options">
+        <div class="option" data-opt="a"><span class="opt-label">A.</span> Heartbeat becomes fast</div>
+        <div class="option" data-opt="b"><span class="opt-label">B.</span> Feeling lethargic</div>
+        <div class="option" data-opt="c"><span class="opt-label">C.</span> Goose bumps on skin</div>
+        <div class="option" data-opt="d"><span class="opt-label">D.</span> Body feels light</div>
+      </div><div class="q-mark">[1 mark]</div>
+    </div><hr class="q-divider">
+
+    <div class="question-block" data-answer="c">
+      <div class="q-row"><span class="q-num">7.</span><span class="q-text">Which of the following best describes the first step in managing challenging emotions?</span></div>
+      <div class="options">
+        <div class="option" data-opt="a"><span class="opt-label">A.</span> Ignoring the emotion</div>
+        <div class="option" data-opt="b"><span class="opt-label">B.</span> Seeking immediate professional help</div>
+        <div class="option" data-opt="c"><span class="opt-label">C.</span> Becoming aware of and labeling the emotion</div>
+        <div class="option" data-opt="d"><span class="opt-label">D.</span> Expressing it loudly</div>
+      </div><div class="q-mark">[1 mark]</div>
+    </div><hr class="q-divider">
+
+    <div class="question-block" data-answer="b">
+      <div class="q-row"><span class="q-num">8.</span><span class="q-text">If a child is unable to function for a prolonged period and continues feeling distressed, it may be important to:</span></div>
+      <div class="options">
+        <div class="option" data-opt="a"><span class="opt-label">A.</span> Engage more with peers</div>
+        <div class="option" data-opt="b"><span class="opt-label">B.</span> Seek professional help to rule out illness</div>
+        <div class="option" data-opt="c"><span class="opt-label">C.</span> Change school immediately</div>
+        <div class="option" data-opt="d"><span class="opt-label">D.</span> Avoid all social activities</div>
+      </div><div class="q-mark">[1 mark]</div>
+    </div><hr class="q-divider">
+
+    <div class="question-block" data-answer="d">
+      <div class="q-row"><span class="q-num">9.</span><span class="q-text">Which emotion is most likely felt when you hear your close friend speaking badly about you to another person?</span></div>
+      <div class="options">
+        <div class="option" data-opt="a"><span class="opt-label">A.</span> Proud</div>
+        <div class="option" data-opt="b"><span class="opt-label">B.</span> Surprised</div>
+        <div class="option" data-opt="c"><span class="opt-label">C.</span> Excited</div>
+        <div class="option" data-opt="d"><span class="opt-label">D.</span> Sad and Hurt</div>
+      </div><div class="q-mark">[1 mark]</div>
+    </div><hr class="q-divider">
+
+    <div class="question-block" data-answer="a">
+      <div class="q-row"><span class="q-num">10.</span><span class="q-text">Which statement about emotions is correct as per the training material?</span></div>
+      <div class="options">
+        <div class="option" data-opt="a"><span class="opt-label">A.</span> Emotions are neither good nor bad; how they are expressed matters</div>
+        <div class="option" data-opt="b"><span class="opt-label">B.</span> Anger is an unhealthy emotion and must be avoided</div>
+        <div class="option" data-opt="c"><span class="opt-label">C.</span> Only negative emotions need to be managed</div>
+        <div class="option" data-opt="d"><span class="opt-label">D.</span> Emotional awareness develops automatically without practice</div>
+      </div><div class="q-mark">[1 mark]</div>
+    </div><hr class="q-divider">
+
+    <!-- MODULE 7 -->
+    <div class="section-header">
+      <div class="section-num">3</div>
+      <div class="section-title">Module 7 — Prevention &amp; Management of Substance Misuse</div>
+      <div class="section-bar"></div>
+    </div>
+
+    <div class="question-block" data-answer="c">
+      <div class="q-row"><span class="q-num">11.</span><span class="q-text">The non-medical use of a substance that changes an individual's mental health and adversely affects all dimensions of health is called:</span></div>
+      <div class="options">
+        <div class="option" data-opt="a"><span class="opt-label">A.</span> Recreational use</div>
+        <div class="option" data-opt="b"><span class="opt-label">B.</span> Experimentation</div>
+        <div class="option" data-opt="c"><span class="opt-label">C.</span> Substance misuse</div>
+        <div class="option" data-opt="d"><span class="opt-label">D.</span> Substance tolerance</div>
+      </div><div class="q-mark">[1 mark]</div>
+    </div><hr class="q-divider">
+
+    <div class="question-block" data-answer="b">
+      <div class="q-row"><span class="q-num">12.</span><span class="q-text">Which group of drugs accelerates the central nervous system and may lead to anxiety or panic in high doses?</span></div>
+      <div class="options">
+        <div class="option" data-opt="a"><span class="opt-label">A.</span> Depressants</div>
+        <div class="option" data-opt="b"><span class="opt-label">B.</span> Stimulants</div>
+        <div class="option" data-opt="c"><span class="opt-label">C.</span> Hallucinogens</div>
+        <div class="option" data-opt="d"><span class="opt-label">D.</span> Sedatives</div>
+      </div><div class="q-mark">[1 mark]</div>
+    </div><hr class="q-divider">
+
+    <div class="question-block" data-answer="d">
+      <div class="q-row"><span class="q-num">13.</span><span class="q-text">Which of the following is a short-term effect of substance misuse?</span></div>
+      <div class="options">
+        <div class="option" data-opt="a"><span class="opt-label">A.</span> Cirrhosis of liver</div>
+        <div class="option" data-opt="b"><span class="opt-label">B.</span> Lung cancer</div>
+        <div class="option" data-opt="c"><span class="opt-label">C.</span> Brain damage</div>
+        <div class="option" data-opt="d"><span class="opt-label">D.</span> Distorted vision, hearing and coordination</div>
+      </div><div class="q-mark">[1 mark]</div>
+    </div><hr class="q-divider">
+
+    <div class="question-block" data-answer="a">
+      <div class="q-row"><span class="q-num">14.</span><span class="q-text">Which of the following is identified as a protective factor against substance misuse?</span></div>
+      <div class="options">
+        <div class="option" data-opt="a"><span class="opt-label">A.</span> Positive self-esteem and academic achievements</div>
+        <div class="option" data-opt="b"><span class="opt-label">B.</span> Family history of substance misuse</div>
+        <div class="option" data-opt="c"><span class="opt-label">C.</span> Poor peer relationships</div>
+        <div class="option" data-opt="d"><span class="opt-label">D.</span> Peer pressure and low achievement at school</div>
+      </div><div class="q-mark">[1 mark]</div>
+    </div><hr class="q-divider">
+
+    <div class="question-block" data-answer="c">
+      <div class="q-row"><span class="q-num">15.</span><span class="q-text">Cannabis (bhang, ganja, charas) belongs to which classification based on its actual pharmacological effect?</span></div>
+      <div class="options">
+        <div class="option" data-opt="a"><span class="opt-label">A.</span> Stimulant</div>
+        <div class="option" data-opt="b"><span class="opt-label">B.</span> Depressant</div>
+        <div class="option" data-opt="c"><span class="opt-label">C.</span> Hallucinogen</div>
+        <div class="option" data-opt="d"><span class="opt-label">D.</span> Sedative</div>
+      </div><div class="q-mark">[1 mark]</div>
+    </div><hr class="q-divider">
+
+    <div class="question-block" data-answer="b">
+      <div class="q-row"><span class="q-num">16.</span><span class="q-text">At which stage does a person have a continuous and uncontrollable craving and must increase the amount consumed to experience the same effect?</span></div>
+      <div class="options">
+        <div class="option" data-opt="a"><span class="opt-label">A.</span> Experimenter stage</div>
+        <div class="option" data-opt="b"><span class="opt-label">B.</span> Compulsive user stage</div>
+        <div class="option" data-opt="c"><span class="opt-label">C.</span> Occasional user stage</div>
+        <div class="option" data-opt="d"><span class="opt-label">D.</span> First-time use stage</div>
+      </div><div class="q-mark">[1 mark]</div>
+    </div><hr class="q-divider">
+
+    <!-- MODULE 10 -->
+    <div class="section-header">
+      <div class="section-num">4</div>
+      <div class="section-title">Module 10 — Safety &amp; Security against Violence and Injuries</div>
+      <div class="section-bar"></div>
+    </div>
+
+    <div class="question-block" data-answer="d">
+      <div class="q-row"><span class="q-num">17.</span><span class="q-text">Which of the following best defines violence according to Module 10?</span></div>
+      <div class="options">
+        <div class="option" data-opt="a"><span class="opt-label">A.</span> Only physical acts that cause bodily harm</div>
+        <div class="option" data-opt="b"><span class="opt-label">B.</span> Acts of crime as defined by law</div>
+        <div class="option" data-opt="c"><span class="opt-label">C.</span> Harm caused only in public places</div>
+        <div class="option" data-opt="d"><span class="opt-label">D.</span> Any act that causes harm to another person against whom it is directed</div>
+      </div><div class="q-mark">[1 mark]</div>
+    </div><hr class="q-divider">
+
+    <div class="question-block" data-answer="a">
+      <div class="q-row"><span class="q-num">18.</span><span class="q-text">A teacher intentionally calling a student names and using foul language in front of the class is an example of:</span></div>
+      <div class="options">
+        <div class="option" data-opt="a"><span class="opt-label">A.</span> Emotional violence</div>
+        <div class="option" data-opt="b"><span class="opt-label">B.</span> Sexual harassment</div>
+        <div class="option" data-opt="c"><span class="opt-label">C.</span> Physical violence</div>
+        <div class="option" data-opt="d"><span class="opt-label">D.</span> Domestic violence</div>
+      </div><div class="q-mark">[1 mark]</div>
+    </div><hr class="q-divider">
+
+    <div class="question-block" data-answer="c">
+      <div class="q-row"><span class="q-num">19.</span><span class="q-text">Which legislation in India prohibits corporal punishment in schools?</span></div>
+      <div class="options">
+        <div class="option" data-opt="a"><span class="opt-label">A.</span> The Indian Penal Code, 1860</div>
+        <div class="option" data-opt="b"><span class="opt-label">B.</span> The Juvenile Justice Act, 2015</div>
+        <div class="option" data-opt="c"><span class="opt-label">C.</span> The Right to Education Act, 2009</div>
+        <div class="option" data-opt="d"><span class="opt-label">D.</span> The POCSO Act</div>
+      </div><div class="q-mark">[1 mark]</div>
+    </div><hr class="q-divider">
+
+    <div class="question-block" data-answer="b">
+      <div class="q-row"><span class="q-num">20.</span><span class="q-text">According to the material, who is more likely to face violence in society?</span></div>
+      <div class="options">
+        <div class="option" data-opt="a"><span class="opt-label">A.</span> People in positions of high power</div>
+        <div class="option" data-opt="b"><span class="opt-label">B.</span> People in positions of less power due to gender, age, caste, or class</div>
+        <div class="option" data-opt="c"><span class="opt-label">C.</span> People who are wealthy</div>
+        <div class="option" data-opt="d"><span class="opt-label">D.</span> Violence affects everyone equally regardless of social position</div>
+      </div><div class="q-mark">[1 mark]</div>
+    </div><hr class="q-divider">
+
+    <div class="question-block" data-answer="d">
+      <div class="q-row"><span class="q-num">21.</span><span class="q-text">Senior boys forcing junior students to carry heavy bags and using physical force when the juniors speak up is an example of:</span></div>
+      <div class="options">
+        <div class="option" data-opt="a"><span class="opt-label">A.</span> Domestic violence</div>
+        <div class="option" data-opt="b"><span class="opt-label">B.</span> Sexual harassment</div>
+        <div class="option" data-opt="c"><span class="opt-label">C.</span> Emotional violence only</div>
+        <div class="option" data-opt="d"><span class="opt-label">D.</span> Bullying involving both physical and emotional violence</div>
+      </div><div class="q-mark">[1 mark]</div>
+    </div><hr class="q-divider">
+
+    <!-- MODULE 11 -->
+    <div class="section-header">
+      <div class="section-num">5</div>
+      <div class="section-title">Module 11 — Promotion of Safe Use of Internet, Gadgets &amp; Media</div>
+      <div class="section-bar"></div>
+    </div>
+
+    <div class="question-block" data-answer="a">
+      <div class="q-row"><span class="q-num">22.</span><span class="q-text">What is the primary purpose of Module 11 as described in the material?</span></div>
+      <div class="options">
+        <div class="option" data-opt="a"><span class="opt-label">A.</span> Develop knowledge and skills to use media and internet effectively and safely</div>
+        <div class="option" data-opt="b"><span class="opt-label">B.</span> Discourage children from using the internet entirely</div>
+        <div class="option" data-opt="c"><span class="opt-label">C.</span> Teach children only how to use social media</div>
+        <div class="option" data-opt="d"><span class="opt-label">D.</span> Focus only on television and radio media</div>
+      </div><div class="q-mark">[1 mark]</div>
+    </div><hr class="q-divider">
+
+    <div class="question-block" data-answer="c">
+      <div class="q-row"><span class="q-num">23.</span><span class="q-text">While media is a rich source of information, which caution is highlighted in Module 11?</span></div>
+      <div class="options">
+        <div class="option" data-opt="a"><span class="opt-label">A.</span> Media should only be used by adults</div>
+        <div class="option" data-opt="b"><span class="opt-label">B.</span> Newspapers are more reliable than the internet</div>
+        <div class="option" data-opt="c"><span class="opt-label">C.</span> Not all media information may be true or reliable</div>
+        <div class="option" data-opt="d"><span class="opt-label">D.</span> Only government media sources should be trusted</div>
+      </div><div class="q-mark">[1 mark]</div>
+    </div><hr class="q-divider">
+
+    <div class="question-block" data-answer="b">
+      <div class="q-row"><span class="q-num">24.</span><span class="q-text">A student wants to report bullying in school without revealing their identity. Which tool is most appropriate?</span></div>
+      <div class="options">
+        <div class="option" data-opt="a"><span class="opt-label">A.</span> Television broadcast</div>
+        <div class="option" data-opt="b"><span class="opt-label">B.</span> Internet-based anonymous reporting tool</div>
+        <div class="option" data-opt="c"><span class="opt-label">C.</span> School magazine</div>
+        <div class="option" data-opt="d"><span class="opt-label">D.</span> Face-to-face complaint to a teacher</div>
+      </div><div class="q-mark">[1 mark]</div>
+    </div><hr class="q-divider">
+
+    <div class="question-block" data-answer="d">
+      <div class="q-row"><span class="q-num">25.</span><span class="q-text">The material advises that while accessing media and internet, children should:</span></div>
+      <div class="options">
+        <div class="option" data-opt="a"><span class="opt-label">A.</span> Only use sources recommended by their peers</div>
+        <div class="option" data-opt="b"><span class="opt-label">B.</span> Avoid the internet completely until adulthood</div>
+        <div class="option" data-opt="c"><span class="opt-label">C.</span> Only use the internet for schoolwork</div>
+        <div class="option" data-opt="d"><span class="opt-label">D.</span> Seek guidance from a trusted adult</div>
+      </div><div class="q-mark">[1 mark]</div>
+    </div>
+
+  </div><!-- end questions -->
+
+  <!-- ACTION BUTTONS -->
+  <div class="btn-row">
+    <button class="btn btn-primary" onclick="submitPaper()">✔ Submit &amp; View Result</button>
+    <button class="btn btn-outline" onclick="resetPaper()">↺ Reset / Retry</button>
+    <button class="btn btn-secondary" onclick="window.print()">🖨 Print Paper</button>
+  </div>
+
+  <!-- SYNC STATUS -->
+  <div class="sync-status" id="syncStatus">
+    <div class="sync-spinner" id="syncSpinner"></div>
+    <div id="syncMsg"></div>
+  </div>
+
+  <!-- ═══════════════════ FEEDBACK PANEL ═══════════════════ -->
+  <div class="feedback-panel" id="feedbackPanel">
+
+    <!-- Hero Score -->
+    <div class="fb-hero">
+      <div class="fb-hero-top">
+        <div class="fb-score-ring" id="scoreRing">
+          <svg width="110" height="110" viewBox="0 0 110 110">
+            <circle cx="55" cy="55" r="48" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="10"/>
+            <circle id="ringArc" cx="55" cy="55" r="48" fill="none" stroke="#f5a623" stroke-width="10"
+              stroke-dasharray="0 302" stroke-linecap="round" style="transition:stroke-dasharray 1s ease"/>
+          </svg>
+          <div class="fb-score-inner">
+            <span class="fb-score-num" id="scoreNum">0</span>
+            <span class="fb-score-tot">/25</span>
+          </div>
+        </div>
+        <div class="fb-info">
+          <div class="fb-grade-badge" id="gradeBadge"></div>
+          <div class="fb-grade-msg" id="gradeMsg"></div>
+          <div class="fb-trainee-name" id="fbTraineeName"></div>
+          <div class="fb-grade-sub" id="gradeSub"></div>
+        </div>
+      </div>
+      <div class="fb-stats">
+        <div class="fb-stat green"><span class="sv" id="statCorrect">0</span><span class="sl">Correct</span></div>
+        <div class="fb-stat red"><span class="sv" id="statWrong">0</span><span class="sl">Wrong</span></div>
+        <div class="fb-stat gold"><span class="sv" id="statSkipped">0</span><span class="sl">Skipped</span></div>
+        <div class="fb-stat blue"><span class="sv" id="statPct">0%</span><span class="sl">Score %</span></div>
+      </div>
+      <div class="fb-bar-wrap">
+        <div class="fb-bar-label"><span>0%</span><span id="pctLabel">0%</span><span>100%</span></div>
+        <div class="fb-bar-bg"><div class="fb-bar-fill" id="heroPctBar" style="width:0%"></div></div>
+      </div>
+    </div>
+
+    <!-- Trainee Details Card -->
+    <div class="fb-trainee-card">
+      <h3>Trainee Details</h3>
+      <div class="fb-tc-grid" id="traineeDetailsGrid"></div>
+    </div>
+
+    <!-- Module Breakdown -->
+    <div class="fb-breakdown">
+      <h3>Performance by Module</h3>
+      <div id="moduleBreakdown"></div>
+    </div>
+
+    <!-- Per-question Review -->
+    <div class="fb-review">
+      <h3>Question-by-Question Review</h3>
+      <div id="questionReview"></div>
+    </div>
+
+  </div><!-- end feedback panel -->
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <span class="footer-left">Health &amp; Wellness of School-going Children · NCERT Training Resource Material</span>
+    <span class="footer-right">Total: 25 Marks</span>
+  </div>
+
+</div><!-- end paper -->
+
+<script>
+// ══════════════════════════════════════════════════════════════
+//  CONFIGURATION — Paste your Google Apps Script Web App URL here
+// ══════════════════════════════════════════════════════════════
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyR9wyNTUXc3WSSjQwtfJmNsOy_CbQItSSd7TKBAwH447HOUaIudbmv6xFsNdC4XPuozw/exec';
+// ══════════════════════════════════════════════════════════════
+
+// Set today's date
+document.getElementById('tf_date').valueAsDate = new Date();
+
+// Question metadata
+const Q_META = [
+  {num:1, mod:0, text:"Adolescence refers to the period of transition between…"},
+  {num:2, mod:0, text:"Which is NOT a common change during adolescence?"},
+  {num:3, mod:0, text:"Age group marked by rapid changes as per the material?"},
+  {num:4, mod:0, text:"Which number is the Child Helpline in India?"},
+  {num:5, mod:0, text:"Which commodity is NOT available at AFHCs?"},
+  {num:6, mod:1, text:"Physical sensation associated with feeling excited?"},
+  {num:7, mod:1, text:"First step in managing challenging emotions?"},
+  {num:8, mod:1, text:"If distress is prolonged, one should…?"},
+  {num:9, mod:1, text:"Emotion felt when a friend speaks badly about you?"},
+  {num:10,mod:1, text:"Which statement about emotions is correct?"},
+  {num:11,mod:2, text:"Non-medical use of a substance affecting mental health is called…?"},
+  {num:12,mod:2, text:"Which drug group accelerates the CNS?"},
+  {num:13,mod:2, text:"Which is a short-term effect of substance misuse?"},
+  {num:14,mod:2, text:"Which is a protective factor against substance misuse?"},
+  {num:15,mod:2, text:"Cannabis belongs to which pharmacological classification?"},
+  {num:16,mod:2, text:"Continuous uncontrollable craving is the … stage?"},
+  {num:17,mod:3, text:"Best definition of violence according to Module 10?"},
+  {num:18,mod:3, text:"Teacher calling student names in class is an example of…?"},
+  {num:19,mod:3, text:"Which legislation prohibits corporal punishment in schools?"},
+  {num:20,mod:3, text:"Who is more likely to face violence in society?"},
+  {num:21,mod:3, text:"Senior boys forcing juniors to carry bags is an example of…?"},
+  {num:22,mod:4, text:"Primary purpose of Module 11?"},
+  {num:23,mod:4, text:"What caution is highlighted about media information?"},
+  {num:24,mod:4, text:"Tool for reporting bullying anonymously?"},
+  {num:25,mod:4, text:"Children should do what while accessing media/internet?"},
+];
+
+const MOD_INFO = [
+  {name:"Module 1 · Growing Up Healthy",        total:5, color:"#4f86c6"},
+  {name:"Module 2 · Emotional Well-being",       total:5, color:"#e94560"},
+  {name:"Module 7 · Substance Misuse",           total:6, color:"#f5a623"},
+  {name:"Module 10 · Safety & Security",         total:5, color:"#2d6a4f"},
+  {name:"Module 11 · Internet, Gadgets & Media", total:4, color:"#7b5ea7"},
+];
+
+const OPT = {a:'A',b:'B',c:'C',d:'D'};
+
+function optText(block, key) {
+  const el = block.querySelector('.option[data-opt="'+key+'"]');
+  return el ? el.textContent.trim().replace(/^[A-D]\.\s*/,'') : key.toUpperCase();
+}
+
+// ── Option click handler ──
+document.querySelectorAll('.option').forEach(opt => {
+  opt.addEventListener('click', function() {
+    const block = this.closest('.question-block');
+    if (block.dataset.submitted) return;
+    block.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+    this.classList.add('selected');
+    block.dataset.selected = this.dataset.opt;
+  });
+});
+
+// ── Trainee data getter ──
+function getTrainee() {
+  return {
+    name:     document.getElementById('tf_name').value.trim(),
+    id:       document.getElementById('tf_id').value.trim(),
+    school:   document.getElementById('tf_school').value.trim(),
+    district: document.getElementById('tf_district').value.trim(),
+    role:     document.getElementById('tf_role').value,
+    date:     document.getElementById('tf_date').value,
+  };
+}
+
+// ── Validation ──
+function validate() {
+  const t = getTrainee();
+  let ok = true;
+  [{id:'tf_name',val:t.name},{id:'tf_school',val:t.school},{id:'tf_role',val:t.role}].forEach(f => {
+    const el = document.getElementById(f.id);
+    if (!f.val) { el.classList.add('error'); ok = false; }
+    else el.classList.remove('error');
+  });
+  if (!ok) {
+    document.getElementById('traineeFormWrap').scrollIntoView({behavior:'smooth',block:'start'});
+    setTimeout(()=>alert('Please fill in the required fields:\n• Full Name\n• School / Institution\n• Role / Designation'),300);
+  }
+  return ok;
+}
+
+// ══════════════════════ SUBMIT ══════════════════════
+function submitPaper() {
+  if (!validate()) return;
+
+  const blocks = document.querySelectorAll('.question-block');
+  let score=0, answered=0, skipped=0;
+  const modScores=[0,0,0,0,0];
+  const perQ=[];
+
+  blocks.forEach((block,i) => {
+    const correct  = block.dataset.answer;
+    const selected = block.dataset.selected;
+    block.dataset.submitted = '1';
+
+    block.querySelectorAll('.option').forEach(opt => {
+      if (opt.dataset.opt === correct) {
+        opt.classList.add('correct'); opt.classList.remove('selected','wrong');
+      } else if (opt.dataset.opt === selected && selected !== correct) {
+        opt.classList.add('wrong'); opt.classList.remove('selected');
+      }
+    });
+
+    const res = !selected ? 'Skipped' : selected===correct ? 'Correct' : 'Wrong';
+    if (selected) { answered++; if(selected===correct){score++;modScores[Q_META[i].mod]++;} }
+    else skipped++;
+
+    perQ.push({q:i+1, sel:selected?OPT[selected]:'—', cor:OPT[correct], res,
+               selText: selected?optText(block,selected):'Not attempted',
+               corText: optText(block,correct)});
+  });
+
+  const total = blocks.length;
+  const wrong = answered - score;
+  const pct   = Math.round((score/total)*100);
+  const trainee = getTrainee();
+
+  buildFeedback(blocks, score, wrong, skipped, pct, modScores, perQ, trainee, total);
+  saveToSheets(trainee, score, total, pct, modScores, perQ);
+}
+
+// ══════════════════════ BUILD FEEDBACK UI ══════════════════════
+function buildFeedback(blocks, score, wrong, skipped, pct, modScores, perQ, trainee, total) {
+  // Score ring animation
+  const circ = 2 * Math.PI * 48;
+  const fill = (pct/100)*circ;
+  setTimeout(()=>{
+    document.getElementById('ringArc').setAttribute('stroke-dasharray', fill+' '+circ);
+  },200);
+
+  document.getElementById('scoreNum').textContent   = score;
+  document.getElementById('statCorrect').textContent = score;
+  document.getElementById('statWrong').textContent   = wrong;
+  document.getElementById('statSkipped').textContent = skipped;
+  document.getElementById('statPct').textContent     = pct+'%';
+  document.getElementById('pctLabel').textContent    = pct+'%';
+  setTimeout(()=>{ document.getElementById('heroPctBar').style.width = pct+'%'; },300);
+
+  // Grade
+  let bc,msg,sub;
+  if(pct>=90){bc='exc';msg='Outstanding Performance! 🏆';sub='You have mastered all five modules.';}
+  else if(pct>=75){bc='vgd';msg='Very Good Work! ✅';sub='Strong grasp of content. Review missed questions to perfect your score.';}
+  else if(pct>=60){bc='gd'; msg='Good Effort! 📘';sub='Solid foundation. Focus on modules where you lost marks.';}
+  else if(pct>=40){bc='avg';msg='Keep Practising! 📖';sub='On the right track. Revisit the training material carefully.';}
+  else{bc='low';msg='Needs Improvement 🔄';sub='Please go through the training modules again and retake the quiz.';}
+
+  document.getElementById('gradeBadge').textContent  = pct+'% Score';
+  document.getElementById('gradeBadge').className    = 'fb-grade-badge '+bc;
+  document.getElementById('gradeMsg').textContent    = msg;
+  document.getElementById('fbTraineeName').textContent = trainee.name ? '👤 '+trainee.name : '';
+  document.getElementById('gradeSub').textContent    = sub;
+
+  // Trainee details card
+  const tcGrid = document.getElementById('traineeDetailsGrid');
+  const tcFields = [
+    {lbl:'Full Name',    val:trainee.name    ||'—'},
+    {lbl:'Trainee ID',   val:trainee.id      ||'—'},
+    {lbl:'Institution',  val:trainee.school  ||'—'},
+    {lbl:'District',     val:trainee.district||'—'},
+    {lbl:'Role',         val:trainee.role    ||'—'},
+    {lbl:'Date',         val:trainee.date    ||'—'},
+  ];
+  tcGrid.innerHTML = tcFields.map(f=>`
+    <div class="fb-tc-item">
+      <div class="lbl">${f.lbl}</div>
+      <div class="val">${f.val}</div>
+    </div>`).join('');
+
+  // Module breakdown
+  const mbDiv = document.getElementById('moduleBreakdown');
+  mbDiv.innerHTML = '';
+  MOD_INFO.forEach((mod,mi)=>{
+    const ms = modScores[mi];
+    const mp = Math.round((ms/mod.total)*100);
+    const row = document.createElement('div');
+    row.className = 'fb-mod-row';
+    row.innerHTML = `
+      <div class="fb-mod-name">${mod.name}</div>
+      <div class="fb-mod-track"><div class="fb-mod-bar" style="width:0%;background:${mod.color}" data-w="${mp}%"></div></div>
+      <div class="fb-mod-score">${ms}/${mod.total}</div>`;
+    mbDiv.appendChild(row);
+  });
+  setTimeout(()=>{ document.querySelectorAll('.fb-mod-bar').forEach(b=>b.style.width=b.dataset.w); },400);
+
+  // Per-question review
+  const qrDiv = document.getElementById('questionReview');
+  qrDiv.innerHTML = '';
+  perQ.forEach(q=>{
+    let cls,icon,detail;
+    if(q.res==='Skipped'){
+      cls='fb-skip'; icon='⚠️';
+      detail=`<span class="skip-ans">Not attempted.</span> Correct: <span class="ans-label correct-ans">${q.cor}. ${q.corText}</span>`;
+    } else if(q.res==='Correct'){
+      cls='fb-correct'; icon='✅';
+      detail=`Your answer: <span class="ans-label correct-ans">${q.sel}. ${q.selText}</span> — Correct!`;
+    } else {
+      cls='fb-wrong'; icon='❌';
+      detail=`Your answer: <span class="ans-label wrong-ans">${q.sel}. ${q.selText}</span>&nbsp;&nbsp;|&nbsp;&nbsp;Correct: <span class="ans-label correct-ans">${q.cor}. ${q.corText}</span>`;
+    }
+    const item = document.createElement('div');
+    item.className = 'fb-review-item '+cls;
+    item.innerHTML = `
+      <div class="fb-ri-icon">${icon}</div>
+      <div class="fb-ri-body">
+        <div class="fb-ri-q">${Q_META[q.q-1].text}</div>
+        <div class="fb-ri-detail">${detail}</div>
+      </div>
+      <div class="fb-ri-num">Q${q.q}</div>`;
+    qrDiv.appendChild(item);
+  });
+
+  const panel = document.getElementById('feedbackPanel');
+  panel.classList.add('visible');
+  setTimeout(()=>panel.scrollIntoView({behavior:'smooth',block:'start'}),150);
+}
+
+// ══════════════════════ GOOGLE SHEETS SAVE ══════════════════════
+function saveToSheets(trainee, score, total, pct, modScores, perQ) {
+  console.log("RUNNING");
+  
+  const ss  = document.getElementById('syncStatus');
+  const sm  = document.getElementById('syncMsg');
+  const sp  = document.getElementById('syncSpinner');
+
+
+  ss.className='sync-status visible syncing';
+  sp.style.display='block';
+  sm.textContent='Saving your result to the Training Register…';
+
+  const grade = pct>=90?'Excellent':pct>=75?'Very Good':pct>=60?'Good':pct>=40?'Average':'Needs Improvement';
+  const payload = {
+    timestamp: new Date().toLocaleString('en-IN'),
+    name:      trainee.name,   traineeId: trainee.id,
+    school:    trainee.school, district:  trainee.district,
+    role:      trainee.role,   date:      trainee.date,
+    score, total, percentage: pct+'%', grade,
+    mod1:  modScores[0]+'/5',  mod2:  modScores[1]+'/5',
+    mod7:  modScores[2]+'/6',  mod10: modScores[3]+'/5',
+    mod11: modScores[4]+'/4',
+    answers: perQ.map(q=>`Q${q.q}:${q.sel}(${q.res})`).join(' | ')
+  };
+
+  fetch(APPS_SCRIPT_URL, {
+    method:'POST', mode:'no-cors',
+    headers:{'Content-Type':'application/json'},
+    body: JSON.stringify(payload)
+  })
+  .then(()=>{
+    ss.className='sync-status visible success';
+    sp.style.display='none';
+    sm.innerHTML='✅ <strong>Result saved to Google Sheets!</strong> Your trainer can now view your name and score in the training register.';
+  })
+  .catch(()=>{
+    ss.className='sync-status visible fail';
+    sp.style.display='none';
+    sm.textContent='⚠️ Could not connect to Google Sheets. Please inform your trainer manually with your score: '+score+'/'+total+' ('+pct+'%).';
+  });
+}
+
+// ══════════════════════ SETUP GUIDE ══════════════════════
+function showSetupGuide(ss, sm, sp) {
+  sp.style.display='none';
+  ss.className='sync-status visible guide';
+  sm.innerHTML=`
+    <strong>📋 One-time Setup: Connect to Google Sheets (4 steps)</strong>
+    <ol style="margin:8px 0 0 16px;line-height:2;font-size:12.5px;">
+      <li>Go to <a href="https://sheets.google.com" target="_blank" style="color:#5a3d8a;font-weight:700">sheets.google.com</a> → Create a new spreadsheet → rename Sheet1 to <strong>Training Results</strong></li>
+      <li>In that sheet: click <strong>Extensions → Apps Script</strong> → delete all existing code → paste the Apps Script code shown below → click 💾 Save</li>
+      <li>Click <strong>Deploy → New Deployment</strong> → Type: <em>Web App</em> → Execute as: <em>Me</em> → Who has access: <em>Anyone</em> → Deploy → Copy the <strong>Web App URL</strong></li>
+      <li>Open this HTML file in a text editor → find <code>APPS_SCRIPT_URL</code> near the top of the &lt;script&gt; → replace <code>'YOUR_APPS_SCRIPT_WEB_APP_URL_HERE'</code> with your copied URL → Save</li>
+    </ol>
+    <details style="margin-top:8px;cursor:pointer;width:100%">
+      <summary style="font-weight:700;color:#5a3d8a;font-size:13px;">▶ Click to show the Apps Script code to paste in Step 2</summary>
+      <pre style="background:#1e1e2e;color:#cdd6f4;padding:14px;border-radius:8px;margin-top:10px;overflow-x:auto;font-size:11.5px;line-height:1.7;white-space:pre-wrap">function doPost(e) {
+  try {
+    var data = JSON.parse(e.postData.contents);
+    var ss    = SpreadsheetApp.getActiveSpreadsheet();
+    var sheet = ss.getSheetByName('Training Results')
+              || ss.insertSheet('Training Results');
+
+    if (sheet.getLastRow() === 0) {
+      var headers = ['Timestamp','Name','Trainee ID','School','District',
+        'Role','Date','Score','Total','Percentage','Grade',
+        'Mod1 Growing Up (5)','Mod2 Emotional (5)',
+        'Mod7 Substance (6)','Mod10 Safety (5)',
+        'Mod11 Internet (4)','Answer Detail'];
+      sheet.appendRow(headers);
+      var hRange = sheet.getRange(1,1,1,headers.length);
+      hRange.setFontWeight('bold')
+            .setBackground('#0f3460')
+            .setFontColor('#ffffff')
+            .setHorizontalAlignment('center');
+      sheet.setFrozenRows(1);
+      sheet.setColumnWidth(1,160);
+      sheet.setColumnWidth(2,140);
+      sheet.setColumnWidth(3,110);
+      sheet.setColumnWidth(4,200);
+      sheet.setColumnWidth(17,400);
+    }
+
+    sheet.appendRow([
+      data.timestamp, data.name, data.traineeId,
+      data.school, data.district, data.role, data.date,
+      data.score, data.total, data.percentage, data.grade,
+      data.mod1, data.mod2, data.mod7, data.mod10, data.mod11,
+      data.answers
+    ]);
+
+    // Colour-code grade cell
+    var lastRow = sheet.getLastRow();
+    var gradeCol = 11;
+    var gradeCell = sheet.getRange(lastRow, gradeCol);
+    var grade = data.grade;
+    if(grade==='Excellent')   gradeCell.setBackground('#d4edda').setFontWeight('bold');
+    else if(grade==='Very Good') gradeCell.setBackground('#cce5ff');
+    else if(grade==='Good')   gradeCell.setBackground('#fff3cd');
+    else if(grade==='Average') gradeCell.setBackground('#fde8c8');
+    else                      gradeCell.setBackground('#f8d7da').setFontWeight('bold');
+
+    return ContentService
+      .createTextOutput(JSON.stringify({status:'success'}))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch(err) {
+    return ContentService
+      .createTextOutput(JSON.stringify({status:'error',msg:err.message}))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}</pre>
+    </details>`;
+}
+
+// ══════════════════════ RESET ══════════════════════
+function resetPaper() {
+  document.querySelectorAll('.question-block').forEach(block=>{
+    delete block.dataset.submitted;
+    delete block.dataset.selected;
+    block.querySelectorAll('.option').forEach(o=>o.classList.remove('selected','correct','wrong'));
+  });
+  document.getElementById('feedbackPanel').classList.remove('visible');
+  const ss = document.getElementById('syncStatus');
+  ss.className='sync-status';
+  ss.removeAttribute('style');
+  document.getElementById('ringArc').setAttribute('stroke-dasharray','0 302');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
